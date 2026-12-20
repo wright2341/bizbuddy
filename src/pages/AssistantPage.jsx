@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AIConnectionPanel from "../components/AIConnectionPanel";
 import { useBusiness } from "../businessContext";
 import { request } from "../operationsApi";
 import {
@@ -11,8 +12,7 @@ import {
 } from "../components/ui";
 
 export default function AssistantPage() {
-  const { bot, data, inbox, engine, busy, error, action, onNavigate } =
-    useBusiness();
+  const { bot, data, inbox, busy, error, action, onNavigate } = useBusiness();
   const [tab, setTab] = useState("Business knowledge"),
     [faq, setFaq] = useState(false),
     [test, setTest] = useState(""),
@@ -30,42 +30,9 @@ export default function AssistantPage() {
     <>
       <PageHeader
         title="Your business assistant"
-        description="Helpful with the routine. Thoughtful about when to hand over."
+        description="Automate customer replies with your business knowledge and chosen AI model."
       />
-      <section className="bb-engine-status" aria-label="Reply engine">
-        <span className="bb-engine-symbol">
-          <Icon name="sparkle" size={23} />
-        </span>
-        <div>
-          <h2>
-            {engine?.provider === "opencode"
-              ? "OpenCode AI"
-              : engine?.provider === "openai"
-                ? "AI replies"
-                : "Fact-based replies"}
-          </h2>
-          <p>
-            {engine?.provider === "opencode"
-              ? engine.state === "ready"
-                ? "Free AI replies are available. Responses use your saved business knowledge."
-                : engine.state === "limited"
-                  ? "OpenCode’s free usage limit has been reached. Your saved facts keep chat working; AI access is checked again automatically."
-                  : "The embedded AI engine is configured. Saved facts keep chat working while AI access is checked."
-              : "Your assistant answers from saved products, policies and FAQs."}
-          </p>
-        </div>
-        <Status
-          tone={
-            engine?.provider === "opencode" && engine.state !== "ready"
-              ? "warning"
-              : "success"
-          }
-        >
-          {engine?.provider === "opencode" && engine.state !== "ready"
-            ? "Fact-based fallback"
-            : "Available"}
-        </Status>
-      </section>
+      <AIConnectionPanel />
       <section className="bb-panel bb-assistant-status">
         <span className="bb-connection-icon">
           <Icon name="sparkle" size={24} />
@@ -162,6 +129,7 @@ export default function AssistantPage() {
               <label>
                 Welcome message
                 <textarea
+                  aria-label="Welcome message"
                   name="welcome_message"
                   maxLength={2000}
                   defaultValue={bot.welcome_message}
@@ -171,6 +139,7 @@ export default function AssistantPage() {
               <label>
                 About your business
                 <textarea
+                  aria-label="About your business"
                   name="business_description"
                   maxLength={5000}
                   defaultValue={bot.business_description}
@@ -277,6 +246,7 @@ export default function AssistantPage() {
                 <label key={name}>
                   {label}
                   <textarea
+                    aria-label={label}
                     name={name}
                     maxLength={2000}
                     defaultValue={bot[name]}

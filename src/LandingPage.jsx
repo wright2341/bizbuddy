@@ -18,7 +18,15 @@ export default function LandingPage({ navigateAuth }) {
           <nav aria-label="Main navigation">
             <a href="#features">Platform</a>
             <a href="#how-it-works">How it works</a>
-            <a href="#about">About</a>
+            <a
+              href="/pricing"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateAuth("pricing");
+              }}
+            >
+              Pricing
+            </a>
           </nav>
           <div className="public-header-actions">
             <button
@@ -44,15 +52,16 @@ export default function LandingPage({ navigateAuth }) {
               <em>better business.</em>
             </h1>
             <p className="landing-description">
-              Keep orders moving, care for your customers, and let your AI
-              concierge take busywork off your hands.
+              Automate customer replies with an AI assistant that knows your
+              business. Bring conversations, orders and follow-ups into one
+              workspace.
             </p>
             <div className="landing-hero-actions">
               <button
                 className="hero-primary"
                 onClick={() => navigateAuth("register")}
               >
-                Get started for free <Icon name="arrow" size={16} />
+                Set up your AI assistant <Icon name="arrow" size={16} />
               </button>
               <a
                 className="hero-secondary"
@@ -62,9 +71,21 @@ export default function LandingPage({ navigateAuth }) {
                   navigateAuth("demo");
                 }}
               >
-                Try the messages demo <Icon name="arrow" size={16} />
+                Explore Messages <Icon name="arrow" size={16} />
               </a>
             </div>
+            <p className="landing-cost-note">
+              Free during early access.{" "}
+              <a
+                href="/pricing"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateAuth("pricing");
+                }}
+              >
+                View pricing &amp; AI options
+              </a>
+            </p>
           </div>
 
           <div
@@ -76,15 +97,25 @@ export default function LandingPage({ navigateAuth }) {
                 <span className="showcase-icon">
                   <Icon name="box" size={17} />
                 </span>
-                <span>Order flow</span>
+                <span>Order Flow</span>
               </div>
-              <div className="order-flow">
-                <span>New</span>
-                <i />
-                <span>Confirmed</span>
-                <i />
-                <span>Complete</span>
-              </div>
+              <ol
+                className="landing-order-timeline"
+                aria-label="Order progress"
+              >
+                {[
+                  ["invoice", "New"],
+                  ["box", "Confirmed"],
+                  ["check", "Complete"],
+                ].map(([icon, label]) => (
+                  <li key={label}>
+                    <span className="landing-order-node">
+                      <Icon name={icon} size={18} />
+                    </span>
+                    <span className="landing-order-label">{label}</span>
+                  </li>
+                ))}
+              </ol>
               <small>Keep every order moving forward.</small>
             </article>
             <article className="showcase-card showcase-concierge">
@@ -92,7 +123,7 @@ export default function LandingPage({ navigateAuth }) {
                 <span className="showcase-icon sparkle">
                   <Icon name="sparkle" size={17} />
                 </span>
-                <span>AI concierge</span>
+                <span>AI Assistant</span>
               </div>
               <p>Thoughtful customer replies, right when you need them.</p>
               <span className="showcase-link">
@@ -103,7 +134,7 @@ export default function LandingPage({ navigateAuth }) {
               </span>
             </article>
             <article className="showcase-card showcase-workspace">
-              <span className="workspace-label">Your workspace</span>
+              <span className="workspace-label">Your Workspace</span>
               <strong>
                 Everything in
                 <br />
@@ -129,7 +160,7 @@ export default function LandingPage({ navigateAuth }) {
         <i />
         <b>Customers</b>
         <i />
-        <b>AI concierge</b>
+        <b>AI assistant</b>
         <i />
         <b>Your business</b>
       </div>
@@ -149,11 +180,13 @@ export default function LandingPage({ navigateAuth }) {
         <div className="landing-feature-cards" id="how-it-works">
           <article className="landing-feature-card feature-orders">
             <div className="feature-visual order-visual">
-              <span>Order received</span>
-              <i>
-                <Icon name="arrow" size={16} />
-              </i>
-              <b>Keep it moving</b>
+              <div className="landing-order-receipt">
+                <Icon name="circleCheck" size={30} />
+                <div>
+                  <strong>Order received</strong>
+                  <small>Ready for your confirmation</small>
+                </div>
+              </div>
             </div>
             <h3>Stay on top of every order.</h3>
             <p>
@@ -185,12 +218,37 @@ export default function LandingPage({ navigateAuth }) {
               </span>
               <b>A helpful hand, on demand.</b>
             </div>
-            <h3>Meet your AI concierge.</h3>
+            <h3>Meet your AI assistant.</h3>
             <p>
               Get help drafting customer replies and handling everyday
               questions.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section className="landing-ai-entry">
+        <h2>Your first automated reply starts here.</h2>
+        <p>
+          Add your business knowledge, connect a model, and test an answer
+          before you go live.
+        </p>
+        <div>
+          <button
+            className="hero-primary"
+            onClick={() => navigateAuth("register")}
+          >
+            Set up my assistant <Icon name="arrow" size={16} />
+          </button>
+          <a
+            href="/pricing"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateAuth("pricing");
+            }}
+          >
+            See pricing &amp; AI options
+          </a>
         </div>
       </section>
 
